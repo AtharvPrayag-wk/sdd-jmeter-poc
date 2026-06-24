@@ -61,11 +61,11 @@
 
 **Independent Test**: Run one-user execution and verify GET is attempted with `${todo_id}`, returns 200 and required fields, or enters documented fallback only when persistence behavior requires it.
 
-- [ ] T019 [US2] Add sampler `HTTP - GET /todos/${todo_id}` to `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
-- [ ] T020 [US2] Add GET status assertion (200) and required-field assertions (`$.id`, `$.userId`, `$.title`, `$.completed`) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
-- [ ] T021 [US2] Add fallback controller logic in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to use known ID `1` only when GET by `${todo_id}` fails due to non-persistence behavior
-- [ ] T022 [US2] Enforce guard in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` that fallback is never used when `todo_id` extraction failed or is empty
-- [ ] T023 [US2] Document POC-only fallback prohibition for real application scripts in `jmeter/validation-evidence/todo-lifecycle/validation-record.md`
+- [X] T019 [US2] Add sampler `HTTP - GET /todos/${todo_id}` to `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
+- [X] T020 [US2] Add GET status assertion (200) and required-field assertions (`$.id`, `$.userId`, `$.title`, `$.completed`) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
+- [X] T021 [US2] Add fallback controller logic in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to use known ID `1` only when GET by `${todo_id}` fails due to non-persistence behavior
+- [X] T022 [US2] Enforce guard in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` that fallback is never used when `todo_id` extraction failed or is empty
+- [X] T023 [US2] Document POC-only fallback prohibition for real application scripts in `jmeter/validation-evidence/todo-lifecycle/validation-record.md`
 
 **Checkpoint**: GET path validates correlation-first behavior and constrained fallback governance.
 
@@ -77,11 +77,11 @@
 
 **Independent Test**: Run one-user execution and verify PUT targets `${todo_id}` (or allowed fallback ID), returns 200, and reflects updated fields.
 
-- [ ] T024 [US3] Add sampler `HTTP - PUT /todos/${todo_id}` to `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
-- [ ] T025 [US3] Set PUT request body in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to `{"userId":1,"title":"SDD JMeter POC Todo Updated","completed":true}`
-- [ ] T026 [US3] Add PUT status assertion (200) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
-- [ ] T027 [US3] Add PUT required-field assertions (`$.id`, `$.userId`, `$.title`, `$.completed`) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
-- [ ] T028 [US3] Add business/error response checks in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to fail on malformed/empty JSON body despite HTTP success
+- [X] T024 [US3] Add sampler `HTTP - PUT /todos/${todo_id}` to `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
+- [X] T025 [US3] Set PUT request body in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to `{"userId":1,"title":"SDD JMeter POC Todo Updated","completed":true}`
+- [X] T026 [US3] Add PUT status assertion (200) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
+- [X] T027 [US3] Add PUT required-field assertions (`$.id`, `$.userId`, `$.title`, `$.completed`) in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx`
+- [X] T028 [US3] Add business/error response checks in `jmeter/generated/todo-lifecycle/drafts/todo-lifecycle-draft.jmx` to fail on malformed/empty JSON body despite HTTP success
 
 **Checkpoint**: PUT flow and assertions complete with consistent behavior across correlation and fallback paths.
 

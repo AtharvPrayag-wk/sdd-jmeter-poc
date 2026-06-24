@@ -1,4 +1,4 @@
-# Manual Validation Checklist - Todo Lifecycle POST Scope
+# Manual Validation Checklist - Todo Lifecycle POST/GET/PUT Scope
 
 ## Pre-Run
 
@@ -26,6 +26,15 @@
 - [ ] Missing/empty `todo_id` triggers assertion failure
 - [ ] Failure message clearly indicates missing correlation value
 
+## PUT Correlation Attempt
+
+- [ ] PUT sampler `HTTP - PUT /todos/${todo_id} - Correlation Attempt` executes only when `todo_id` exists
+- [ ] PUT request body includes `id` mapped from `${todo_id}`
+- [ ] PUT sampler receives HTTP 200
+- [ ] PUT response contains required fields: `id`, `userId`, `title`, `completed`
+- [ ] PUT response `id` equals `${todo_id}`
+- [ ] Evidence notes that JSONPlaceholder PUT 200 is simulated and does not prove persistence
+
 ## Evidence Capture
 
 - [ ] Record run details in `jmeter/validation-evidence/todo-lifecycle/validation-record.md`
@@ -34,7 +43,6 @@
 
 ## Scope Compliance
 
-- [ ] No GET sampler exists in this draft
-- [ ] No PUT sampler exists in this draft
-- [ ] No fallback controller exists in this draft
+- [ ] No PUT fallback exists in this draft
+- [ ] No listeners were added to this draft
 - [ ] No files were moved/copied to `jmeter/validated/todo-lifecycle/`

@@ -2,9 +2,9 @@
 
 ## Scope
 
-- Execution scope: Tasks T001-T018 only
-- Flow scope: POST /todos + correlation extraction + POST assertions
-- Out of scope in this run: GET, PUT, fallback execution paths, validated JMX promotion
+- Execution scope: Tasks T001-T028 implementation in generated draft only
+- Flow scope: POST /todos, correlation GET and controlled fallback, plus PUT /todos/${todo_id} correlation attempt
+- Out of scope in this run: validated JMX promotion and production-level persistence claims
 
 ## Environment
 
@@ -25,17 +25,20 @@
 
 - JSONPlaceholder behavior is stable for POST response and JSON structure.
 - Runtime correlation and assertion behavior will be confirmed during manual execution.
+- JSONPlaceholder PUT responses are simulated for this POC and do not by themselves prove end-to-end persistence.
 
 ## Fallback Usage
 
-- Not implemented in T001-T018 scope.
-- Any fallback behavior remains future work and must be treated as POC-only when implemented.
+- Fallback is POC-only and exists only to validate behavior when JSONPlaceholder does not persist a POST-created todo.
+- Fallback success does not validate create-to-retrieve persistence for the POST-created record.
+- Real application scripts must not use this fallback pattern unless a business owner has approved it for a documented business reason.
 
 ## Limitations
 
-- No GET/PUT samplers in this draft phase.
 - No runtime execution evidence recorded yet.
 - No validated JMX artifact produced.
+- Fallback behavior in this scope is specific to the POC and does not generalize to production scripts.
+- A 200 response from JSONPlaceholder PUT is treated as API response validation only, not persistence validation.
 
 ## Manual Run Notes
 
